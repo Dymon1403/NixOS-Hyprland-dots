@@ -25,33 +25,29 @@ you need rename username in `configuration.nix`, `home.nix`, `flake.nix`
 ```bash
 git init
 git add .
-
 ```
 # NOTE
 CP YOUR hardware-configuration.nix IN DOTS DIR
 
 ```bash
 sudo cp /etc/nixos/hardware-configuration.nix ~/NixOS-Hyprland-dots/
-
 ```
 next:
 
 ```bash
 sudo nixos-rebuild switch --flake .#YOUR NETWORK NAME IN configuration.nix
-
 ```
+
 akdaspdodjapsf
 
 move hyprland.lua ro your PATH(.config/hypr/hyprland.lua)
 
 ```bash
-cp hypr/hyprland.lua ../.config/hypr/hyprland.lua
-
+cp hypr/hyprland.lua ~/.config/hypr/hyprland.lua
 ```
 
 ```bash
 mv NixOS-Hyprland-dots/  anus/
-
 ```
 great, That`s all
 anus

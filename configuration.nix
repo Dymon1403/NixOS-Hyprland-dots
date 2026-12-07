@@ -16,72 +16,11 @@
   networking.networkmanager.enable = true;
 
   # ============================================
-  # Thinkfan
-  # ============================================
-  
-  boot.extraModprobeConfig = ''
-    options thinkpad_acpi fan_control=1
-  '';
-
-  services.thinkfan = {
-    enable = true;
-    sensors = [
-      {
-        type = "tpacpi";
-        query = "/proc/acpi/ibm/thermal";
-      }
-    ];
-    levels = [
-      [ 0  0  55 ]
-      [ 1  48 62 ]
-      [ 2  58 68 ]
-      [ 3  63 74 ]
-      [ 7  70 82 ]
-      [ "level auto" 80 32767 ]
-    ];
-  };
-  
-  # ============================================
-  # Throttled
-  # ============================================
-
-  services.throttled.enable = true;
-  services.power-profiles-daemon.enable = false;
-
-  # ============================================
   # Ssh
   # ============================================
 
   services.openssh.enable = true;
    
-  # ============================================
-  # Bash_Aliases
-  # ============================================
-
-  environment.shellAliases = {
-
-            ls = "ls --color=auto";
-            grep = "grep --color=auto";
-            bt = "bluetoothctl";
-            ff = "fastfetch";
-            cm = "cmus";
-            home = "ssh server@192.168.0.228";
-            dop = "ssh server@192.168.0.109";
-            nn = "nvim ~/dot/configuration.nix";
-            zap = "./zapret.sh";
-            ss = "sudo nixos-rebuild switch --flake .#thinkpad$";
-            # sleep = "python3 sleep.py";
-            # docker = "python3 docker.py";
-            pushall = "git push origin master && git push forgejo master";
-
-            };
-
-  # ============================================
-  # thermald
-  # ============================================
-  
-  services.thermald.enable = true;
-
   # ============================================
   # Locale / Time
   # ============================================
@@ -387,9 +326,7 @@
 
   stylix.enable = true;
 
-
-
-  # SWAP THIS TO CHANGE WALLPAPERS !
+  # SWAP THIS SETTING TO CHANGE WALLPAPERS !
   stylix.image = ./assets/7.png;
 
 
